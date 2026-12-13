@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MOMDAQ – Devansh’s Mom Stock</title>
+<meta name="claude:search" content="MOMDAQ is a neon late-night joke stock market and auction simulator where the only stock is a fictional character, Devansh’s mom (ticker DMOM). Buy (with a fart sound, the chart falls), sell and place VIP bids while the market crashes, gets flushed and auntie throws her chappal. Cartoon characters: Chappal Auntie, Sweaty Uncle Bull, Crying Bear Bhaiya and a Cockroach Broker. Flies, slime drips, squashable roaches, meme stickers, a smell-o-meter, meme points, career levels and a friend-group leaderboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Monoton&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f5;--card:#fffafc;--ink:#2a0d1a;--mute:#8a5c70;--line:#f6d3e2;--up:#1f9d55;--down:#e0283f;--acc:#e8177a;--slime:#ff2d8f;--vip:#d99a00;--stain:#ff2d8f1f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12040b;--card:#1e0812;--ink:#ffe9f2;--mute:#c08aa2;--line:#3a1426;--up:#3ee08a;--down:#ff4d66;--acc:#ff3d9a;--slime:#ff2d8f;--vip:#ffcf3d;--stain:#ff2d8f22}}
+:root[data-theme="dark"]{--bg:#12040b;--card:#1e0812;--ink:#ffe9f2;--mute:#c08aa2;--line:#3a1426;--up:#3ee08a;--down:#ff4d66;--acc:#ff3d9a;--slime:#ff2d8f;--vip:#ffcf3d;--stain:#ff2d8f22}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden;
+background:radial-gradient(ellipse 120px 80px at 12% 30%,var(--stain),transparent),radial-gradient(ellipse 160px 90px at 85% 60%,var(--stain),transparent),radial-gradient(ellipse 90px 140px at 40% 85%,var(--stain),transparent),var(--bg);background-attachment:fixed}
+.slime{position:fixed;top:0;left:0;right:0;height:6px;background:var(--slime);box-shadow:0 0 12px var(--slime),0 0 26px var(--slime);z-index:12;pointer-events:none}
+.slime i{position:absolute;top:4px;width:9px;height:9px;border-radius:50%;background:#ffd84d;box-shadow:0 0 8px #ffd84d;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.wrap{max-width:960px;margin:0 auto;padding:22px 14px 14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font:40px Monoton,Impact,system-ui,sans-serif;color:var(--slime);letter-spacing:1px;line-height:1.15;text-shadow:0 0 6px var(--slime),0 0 18px var(--slime);animation:flk 5s infinite}
+@keyframes flk{0%,19%,21%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+.neon{display:inline-block;font:15px Pacifico,cursive;color:#ff9fd0;border:2px solid #ff9fd0;border-radius:10px;padding:0 10px;margin-top:6px;text-shadow:0 0 6px #ff3d9a;box-shadow:0 0 10px #ff3d9a,inset 0 0 8px #ff3d9a;background:#2a0716;animation:flk 7s infinite 1s}
+.tick{font-size:12px;color:var(--mute)}
+.tape{overflow:hidden;white-space:nowrap;border-block:2px dashed var(--line);margin:10px 0;padding:6px 0;font-size:13px;font-weight:700}
+.tt{display:inline-block;animation:tp 55s linear infinite}
+@keyframes tp{to{transform:translateX(-50%)}}
+.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 6px 0 var(--line),0 0 24px var(--stain)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.price b{font:46px Bungee,Impact,system-ui,sans-serif;font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+.chg{font-weight:800;font-size:18px}
+.up{color:var(--up)}.down{color:var(--down)}
+.aun{margin-left:auto;display:flex;align-items:flex-end;gap:6px}
+.aun .ch{width:96px;height:96px}
+.bub{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:7px 10px;font-weight:800;font-size:13px;max-width:190px;position:relative}
+.bub.in{animation:fi .35s}
+@keyframes fi{from{opacity:0;transform:translateY(8px) scale(.9)}}
+.swing{transform-origin:74px 80px}
+.aun.hit .swing{animation:sw .5s}
+.aun.mad .ch{animation:sh .4s 3}
+@keyframes sw{40%{transform:rotate(-55deg)}}
+canvas{width:100%;height:250px;display:block;margin-top:6px}
+.banner{display:none;background:var(--down);color:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;font-weight:800}
+.banner.on{display:block;animation:sh .4s 3}
+.banner.pump{background:var(--up);color:#06210f}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:14px 16px;cursor:pointer;color:#fff;flex:1;min-width:120px;box-shadow:0 4px 0 #00000055;transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #00000055}
+.buy{background:var(--down)}.sell{background:var(--up);color:#06210f}.vipb{background:var(--vip);color:#241a00}
+.ghost{background:var(--line);color:var(--ink);flex:0;white-space:nowrap;min-width:0}
+input{font:inherit;width:90px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.stats div{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--mute)}
+.stats b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.meter{margin-top:10px;font-size:13px;font-weight:700}
+.pb{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:5px 0}
+.pb i{display:block;height:100%;width:0;transition:width .4s}
+#sm{background:linear-gradient(90deg,#ffb3d6,#ff3d9a,#e0283f,#8b0020)}
+#lvb{background:linear-gradient(90deg,var(--slime),var(--vip))}
+h2{font-size:16px;margin:0 0 8px}
+.qrow{display:flex;gap:10px;align-items:center}
+.qrow .ch{width:86px;height:86px;flex:none;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-4deg)}}
+.q{font-size:18px;font-weight:800;line-height:1.35}
+.q.in{animation:fi .4s}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;border:2px dashed var(--line);color:var(--mute);font-size:12px;margin:6px 6px 0 0}
+.chip.on{border:2px solid var(--acc);color:var(--ink);background:var(--bg)}
+.lb{display:grid;grid-template-columns:28px minmax(110px,170px) 1fr 70px;gap:8px;align-items:center;padding:5px 0;font-size:13px;border-bottom:1px dashed var(--line)}
+.lb small{display:block;color:var(--mute);font-size:11px}
+.lb .bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.lb .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--slime),#7a6a10);transition:width .5s}
+.lb.me{font-weight:800}.lb.me .bar i{background:var(--vip)}
+.lb .v{text-align:right;font-variant-numeric:tabular-nums}
+.foot{font-size:11px;color:var(--mute);text-align:center;margin:14px 0 120px}
+#tz{position:fixed;left:0;right:0;top:calc(18px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:20}
+.toast{background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:99px;font-weight:800;font-size:13px;animation:tu 2.2s forwards}
+@keyframes tu{0%{opacity:0;transform:translateY(-14px)}12%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+.stk{position:absolute;z-index:3;padding:6px 12px;border:3px solid #fff;border-radius:8px;color:#111;font:16px Bungee,Impact,sans-serif;box-shadow:0 4px 12px #0006;pointer-events:none;animation:slap 2.6s forwards;white-space:nowrap}
+@keyframes slap{0%{transform:rotate(var(--a)) scale(2.4);opacity:0}10%{transform:rotate(var(--a)) scale(1);opacity:1}85%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) scale(1)}}
+.fall{position:fixed;top:-40px;font-size:28px;pointer-events:none;z-index:15;animation:fa 2.6s linear forwards}
+@keyframes fa{to{transform:translateY(115vh) rotate(300deg)}}
+.fly{position:fixed;left:0;top:0;font-size:18px;pointer-events:none;z-index:13}
+.roach{position:fixed;width:52px;height:52px;z-index:16;cursor:pointer;transition:left 8s linear}
+.roach svg{width:100%;height:100%;animation:wig .14s infinite alternate}
+@keyframes wig{from{transform:rotate(var(--r)) translateY(-1px)}to{transform:rotate(var(--r)) translateY(1px)}}
+.splat{position:fixed;width:90px;height:70px;z-index:16;pointer-events:none;border-radius:45% 55% 40% 60%;background:radial-gradient(circle at 40% 45%,#9aa81e,#5b6a0a 55%,#3a2a05 70%,transparent 72%);display:flex;align-items:center;justify-content:center;font:14px Bungee,Impact,sans-serif;color:#fff;text-shadow:1px 1px 0 #000;animation:sp 1.6s forwards}
+@keyframes sp{0%{transform:scale(.2)}15%{transform:scale(1.1)}80%{opacity:1}100%{opacity:0}}
+.chap{position:fixed;left:-70px;font-size:56px;z-index:17;pointer-events:none;animation:cp 1.2s cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes cp{to{transform:translateX(calc(100vw + 140px)) rotate(1440deg)}}
+#fl{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:14}
+#fl.go{animation:fl .7s}
+@keyframes fl{0%{opacity:.45}100%{opacity:0}}
+#pop{position:fixed;left:10px;bottom:-220px;z-index:18;display:flex;align-items:flex-end;gap:4px;transition:bottom .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+#pop.on{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#pop .ch{width:120px;height:120px}
+.snot{transform-origin:58px 60px;animation:sn 1.2s ease-in-out infinite}
+@keyframes sn{50%{transform:scale(1.7)}}
+.ahead{display:flex;align-items:center;gap:10px}
+.live{background:var(--down);color:#fff;font-weight:800;font-size:11px;padding:3px 8px;border-radius:99px;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.45}}
+.tmr{margin-left:auto;font:24px Bungee,Impact,sans-serif;font-variant-numeric:tabular-nums}
+.tmr.hot{color:var(--down);animation:sh .4s infinite}
+.pkg{font:22px Bungee,Impact,sans-serif;margin-top:8px;line-height:1.2}
+.hb{display:flex;gap:24px;margin-top:10px}
+.hb b{font:30px Bungee,Impact,sans-serif;display:inline-block}
+#hb.bump{animation:bm .35s}
+@keyframes bm{50%{transform:scale(1.25);color:var(--up)}}
+.bidb{background:var(--acc);color:#fff}
+.feed{margin-top:10px;font-size:13px;display:flex;flex-direction:column;gap:4px;min-height:120px}
+.feed div{background:var(--bg);border-radius:10px;padding:6px 10px;animation:fi .3s}
+.stamp{position:absolute;left:50%;top:42%;font:44px Bungee,Impact,sans-serif;color:var(--down);border:5px solid var(--down);border-radius:12px;padding:4px 18px;background:var(--card);text-align:center;animation:stp 3.2s forwards;z-index:4;line-height:1.1;pointer-events:none;white-space:nowrap}
+.stamp small{display:block;font-size:15px}
+@keyframes stp{0%{transform:translate(-50%,-50%) rotate(-12deg) scale(3);opacity:0}10%{transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:1}85%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-12deg)}}
+.sl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 8px 10px 2px;scrollbar-width:thin}
+.sc{flex:0 0 150px;scroll-snap-align:start;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center;position:relative;font-size:13px}
+.sc.me{border-color:var(--vip)}
+.sc .rk{font:22px Bungee,Impact,sans-serif}
+.sc .vb{height:100px;display:flex;align-items:flex-end;justify-content:center;margin:6px 0;border-bottom:2px dashed var(--line)}
+.sc .vb i{width:40px;border-radius:10px 10px 0 0;background:linear-gradient(0deg,var(--slime),var(--vip));transition:height .5s}
+.sc small{display:block;color:var(--mute);font-size:11px;margin-top:4px}
+.sc .tag{position:absolute;top:-6px;right:4px;transform:rotate(10deg);background:#ff7ab6;color:#111;font:10px Bungee,Impact,sans-serif;padding:3px 6px;border-radius:6px;border:2px solid #fff}
+.warn{margin-top:14px;border-radius:6px;padding:12px 14px;font-size:13px;line-height:1.5;background:var(--card);border:6px solid;border-image:repeating-linear-gradient(45deg,#f2c200 0 12px,#111 12px 24px) 8}
+.warn b{font-family:Bungee,Impact,sans-serif;font-weight:400}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.lb{grid-template-columns:24px minmax(90px,1fr) 70px 58px}.logo{font-size:36px}.price b{font-size:36px}.aun .ch{width:72px;height:72px}.aun{margin-left:0;width:100%;justify-content:flex-end}#pop .ch{width:90px;height:90px}}
+</style>
+</head>
+<body>
+<div class="slime" id="slime"></div>
+<div id="fl"></div><div id="tz"></div>
+<div id="pop"><div id="popc"></div><div class="bub" id="popb"></div></div>
+<div class="wrap">
+<header><div><div class="logo">MOMDAQ</div><div class="tick">Open late. Rates negotiable. Auntie decides.</div><span class="neon">open 24/7 ♥</span></div>
+ <div style="text-align:right"><button class="ghost" id="snd" aria-label="Toggle sound">🔊</button><div class="tick" id="clock"></div></div></header>
+<div class="tape"><div class="tt" id="tt"></div></div>
+
+<div class="card" id="mk">
+ <div class="tick">DMOM · Devansh’s Mom Ltd. · going rate per session</div>
+ <div class="top">
+  <div class="price"><b id="p">₹5.00</b><span class="chg" id="c"></span></div>
+  <div class="aun" id="aun"><div class="bub" id="ab"></div><div class="ch" id="asvg"></div></div>
+ </div>
+ <div class="banner" id="ban"></div>
+ <canvas id="ch"></canvas>
+ <div class="row"><button class="buy" id="buy">💨 BUY (chart falls)</button><button class="sell" id="sell">📈 SELL</button></div>
+ <div class="row"><input id="bid" type="number" min="1" value="5" aria-label="VIP bid in rupees"><button class="vipb" id="vip">👑 VIP BID</button><button class="ghost" id="rst">Reset</button></div>
+ <div class="stats"><div>Cash<b id="cash"></b></div><div>Shares<b id="sh"></b></div><div>Net worth<b id="nw"></b></div><div>Meme points<b id="pts"></b></div></div>
+ <div class="meter">🥵 Thirst-o-meter: <span id="sml"></span><div class="pb"><i id="sm"></i></div></div>
+</div>
+
+<div class="card" id="auc">
+ <div class="ahead"><span class="live">● LIVE</span><span class="tick">AUNTIE AUCTION HOUSE · Lot #<b id="lot">1</b></span><span class="tmr" id="tmr">0:20</span></div>
+ <div class="pkg" id="pkg"></div><div class="tick" id="pkgd"></div>
+ <div class="hb"><div><div class="tick">Highest bid</div><b id="hb">₹5</b></div><div><div class="tick">Leading simp</div><b id="hl" style="font-size:20px">—</b></div></div>
+ <div class="row"><button class="bidb" data-a="5">+₹5</button><button class="bidb" data-a="10">+₹10</button><button class="bidb" data-a="50">+₹50 💸</button></div>
+ <div class="feed" id="feed"></div>
+</div>
+
+<div class="card"><div class="tick">🪳 THE COCKROACH BROKER SAYS</div>
+ <div class="qrow"><div class="ch" id="rsvg"></div><div><div class="q" id="qt"></div><div class="tick" id="qa"></div></div></div>
+ <div class="row"><button class="ghost" id="nq">Another one</button></div></div>
+
+<div class="card"><h2>🎖 Career: <span id="lvn"></span></h2><div class="pb"><i id="lvb"></i></div><div class="tick" id="lvp"></div>
+ <span class="chip" id="b0">🛒 First buy</span><span class="chip" id="b1">🩴 Took a chappal</span><span class="chip" id="b2">👑 VIP (₹20+)</span><span class="chip" id="b3">🪳 Roach squasher</span></div>
+
+<div class="card"><h2>🏆 Simp Leaderboard <span class="tick">· who spent the most on Auntie · swipe →</span></h2><div class="sl" id="sl"></div></div>
+<div class="warn">⚠️ <b>WARNING:</b> This page is a prop from a fictional movie. Devansh and his mom are made-up characters, and so is everything else here: no real person, no real money, no real “services”, no real auctions. It is a joke. If you believe any of this is real, please close the tab, drink some water and take a bath. 🚿</div>
+<div class="foot">Fake money, fake stock, fictional characters. Tap the roaches. Nothing here is financial advice.</div>
+</div>
+
+<script>
+const AUNTIE=`<svg viewBox="0 0 100 100"><circle cx="50" cy="18" r="12" fill="#2a1a12"/><circle cx="50" cy="40" r="22" fill="#2a1a12"/><circle cx="36" cy="22" r="5" fill="#ff7ab6"/><circle cx="64" cy="22" r="5" fill="#ff7ab6"/><circle cx="50" cy="11" r="5" fill="#ff7ab6"/><path d="M24 100Q26 70 50 68Q74 70 76 100Z" fill="#c2185b"/><path d="M34 72L58 100" stroke="#f2b705" stroke-width="4"/><ellipse cx="50" cy="46" rx="19" ry="21" fill="#c88a5c"/><circle cx="50" cy="34" r="2.6" fill="#d3152a"/><path d="M37 38L46 42M63 38L54 42" stroke="#2a1a12" stroke-width="2.6" stroke-linecap="round"/><circle cx="43" cy="45" r="2.6" fill="#111"/><circle cx="57" cy="45" r="2.6" fill="#111"/><path d="M43 58Q50 52 57 58" stroke="#6b1d1d" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="31" cy="52" r="3" fill="#f2b705"/><circle cx="69" cy="52" r="3" fill="#f2b705"/><g class="swing"><path d="M72 82L86 52" stroke="#c88a5c" stroke-width="7" stroke-linecap="round"/><ellipse cx="88" cy="42" rx="7" ry="13" fill="#6d3b16" transform="rotate(20 88 42)"/><path d="M84 40Q88 33 93 40" stroke="#2196f3" stroke-width="2.6" fill="none"/></g></svg>`;
+const BULL=`<svg viewBox="0 0 100 100"><path d="M22 32Q8 14 24 6Q22 20 34 28ZM78 32Q92 14 76 6Q78 20 66 28Z" fill="#f1e3c2"/><ellipse cx="50" cy="48" rx="28" ry="26" fill="#8a4b22"/><ellipse cx="50" cy="64" rx="18" ry="12" fill="#d79b7a"/><circle cx="44" cy="64" r="2.6" fill="#4a2410"/><circle cx="56" cy="64" r="2.6" fill="#4a2410"/><circle cx="50" cy="73" r="5" fill="none" stroke="#f2b705" stroke-width="2.6"/><rect x="29" y="37" width="17" height="10" rx="3" fill="#111"/><rect x="54" y="37" width="17" height="10" rx="3" fill="#111"/><path d="M46 41H54" stroke="#111" stroke-width="2"/><path d="M81 26Q86 36 81 40Q76 36 81 26ZM18 44Q23 54 18 58Q13 54 18 44ZM74 54Q78 61 74 64Q70 61 74 54Z" fill="#5ec8ff"/><path d="M28 86Q50 100 72 86" stroke="#f2b705" stroke-width="4" fill="none" stroke-dasharray="4 2"/><circle cx="50" cy="94" r="5" fill="#f2b705"/></svg>`;
+const BEAR=`<svg viewBox="0 0 100 100"><circle cx="28" cy="26" r="10" fill="#6b4226"/><circle cx="72" cy="26" r="10" fill="#6b4226"/><circle cx="50" cy="50" r="30" fill="#7d4f2d"/><ellipse cx="50" cy="63" rx="14" ry="10" fill="#c9a27e"/><ellipse cx="50" cy="56" rx="5" ry="3.5" fill="#222"/><path d="M35 44Q40 39 45 44M55 44Q60 39 65 44" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M38 47V74M62 47V74" stroke="#5ec8ff" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="68" rx="5" ry="4" fill="#5a1010"/><circle class="snot" cx="58" cy="60" r="6" fill="#9be22e" opacity=".85"/></svg>`;
+const ROACH=`<svg viewBox="0 0 100 100"><path d="M30 44L12 30M30 54L8 56M32 64L14 78M70 44L88 30M70 54L92 56M68 64L86 78" stroke="#3b1f0e" stroke-width="3" stroke-linecap="round"/><path d="M44 26Q36 10 22 10M56 26Q64 10 78 10" stroke="#3b1f0e" stroke-width="2.6" fill="none"/><ellipse cx="50" cy="56" rx="22" ry="28" fill="#6e3613"/><path d="M50 44V82" stroke="#3b1f0e" stroke-width="1.6"/><ellipse cx="50" cy="31" rx="12" ry="9" fill="#4a230b"/><circle cx="45" cy="29" r="4" fill="#fff"/><circle cx="55" cy="29" r="4" fill="#fff"/><circle cx="46" cy="30" r="1.8" fill="#000"/><circle cx="54" cy="28" r="1.8" fill="#000"/><path d="M50 39L46 43L50 64L54 43Z" fill="#d3152a"/></svg>`;
+
+const NAMES=["Ritesh","Akash","Ashu","Manihar","Naman","Vaibhav","Aarya","Rakshit","Aarav","Palaash","Ayush","Ishwar","Vardhman","Raghav","Arsh","Swarnim","Manishankar"];
+const TAGS=["hasn’t bathed since midsem","eats Maggi in bed","sells at the bottom","VIP regular","owes everyone ₹5","smells like mess dal","sweats in AC","socks can stand alone","last flushed in 2024","licks the plate","professional bagholder","shares one towel with 3 guys"];
+const HEAD=["DMOM trading floor fails health inspection","Roach infestation reaches the VIP lounge","SEBI asks DMOM why the chart smells","Analysts rate DMOM “cheap and slightly damp”","Hostel loo overtakes DMOM in market cap","Rate cut to ₹5, chappal now included free","Flies now hold 40% of DMOM float","Wingies spotted queueing outside, nobody has bathed","Auntie raises rates after someone used her towel","Buying DMOM tanks the price, economists vomit"];
+const CRASH=["🚽 FLUSHED! DMOM goes down the drain","🩴 CHAPPAL INCOMING! Auntie found the group chat","🤮 CRASH! Someone said her real rate out loud","🪳 CRASH! Roaches dump their entire position","💥 CRASH! Market discovers ₹5 was a discount"];
+const PUMP=["🚀 SURGE! Sweaty Uncle Bull enters the chat","🚀 SURGE! VIP demand explodes, smell intensifies"];
+const AUN=["₹5 only. No bargaining.","Beta, shoes outside!","Did you even bathe?","Chappal is complimentary.","Who used my towel?!","Exact change only, I’m not an ATM.","Haww, so many customers today.","Wipe your feet, this isn’t your hostel.","Why is your hand wet?","Open a window, it stinks in here."];
+const BULLS=["SWEATY GAINS, BHAI 💦","This much profit, I need a second vest","Haven’t showered since Diwali. Bullish.","Smell that? That’s money."];
+const BEARS=["Bhai mera ₹5… 😭","*sniff* should’ve bought gold","Who flushed my portfolio?","I’m not crying, it’s snot"];
+const QUOTES=[["I bought the dip. It was the bathroom floor.","Aarav"],["My portfolio smells worse than Ishwar’s socks.","Raghav"],["Haven’t bathed since midsem. Saving water for the bull run.","Ayush"],["Bought DMOM at ₹5, got a free chappal to the face.","Naman"],["This market is a sewer and I am a very confident rat.","Arsh"],["I check my P&L like the hostel loo: eyes half closed, breath held.","Palaash"],["Sold at the bottom. The bottom was wet.","Rakshit"],["My stop loss is like mess food. It never stays down.","Vaibhav"],["Smell-o-meter at biohazard. Bullish.","Akash"],["Bear market? I live in a dumpster, every market is a bear market.","Swarnim"],["Insider tip: she opens at 9, chappal by 9:05.","Anonymous"],["Never invest more than ₹5. I learnt this the stinky way.","Ashu"],["Volume is high because nobody here flushes.","Manihar"],["Rakshit’s room has better bacteria returns than DMOM.","Aarya"],["I farted during the crash and nobody noticed. That’s liquidity.","Manishankar"],["Diversify. Lose money AND your sense of smell.","Ritesh"]];
+const BONUS=["Found ₹ in a wet sock","Auntie’s blessing (and a slap)","Licked a ₹5 coin off the floor","Random bonus, don’t ask where from"];
+const LV=[[0,"Window Shopper"],[60,"Regular Customer"],[160,"Simp Associate"],[320,"VIP Simp"],[600,"Down Bad MD"],[1000,"Auntie’s Favourite"]];
+const SMELL=[[0,"Chill"],[20,"Thirsty"],[45,"Down bad"],[70,"Feral"],[88,"🚨 HORNY JAIL"]];
+const STK={buy:["BUY HIGH SELL LOW","₹5 ONLY","STINKS 🤢","NOT FINANCIAL ADVICE","💨 PFFFT"],crash:["RIP 💀","FLUSHED 🚽","THWACK!","SKILL ISSUE"],pump:["STONKS 📈","HODL","SMELLS LIKE PROFIT","TO THE MOON 🚀"],vip:["VIP 👑","CERTIFIED DEGEN","CLEAN TOWEL UNLOCKED"],auc:["SIMP ALERT 🚨","DOWN BAD 📉","AUKAAT MEIN REH","BHAI KYA KAR RAHA HAI 💀","MESS REFUND GONE","EMOTIONAL DAMAGE","SOLD! 🔨","MUMMY KO MAT BATANA"]};
+const COLS=["#ffe14d","#ff7ab6","#8bd317","#5ec8ff","#ff9f43"];
+
+const $=id=>document.getElementById(id);
+const fm=n=>"₹"+n.toFixed(2);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let S,bt,pt,lq=-1,ctx=null,muted=false;
+
+function init(){
+ S={p:5,hist:[],cash:200,sh:0,cost:0,vip:0,pts:0,open:5,crashT:0,lv:0,b:[0,0,0,0],smell:10,spent:0,
+  bots:NAMES.map(n=>({n,t:pick(TAGS),cash:100+Math.random()*150,sh:Math.floor(Math.random()*10),spent:5*Math.floor(Math.random()*12)}))};
+ for(let i=0;i<80;i++)S.hist.push(5+Math.sin(i/9)*.4+Math.random()*.2);
+ S.p=S.hist[79];
+}
+init();
+
+/* sound */
+function ac(make){if(muted)return null;try{if(!ctx&&make)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx&&ctx.state==="suspended")ctx.resume()}catch(e){return null}return ctx}
+function noise(c,d){const b=c.createBuffer(1,Math.floor(c.sampleRate*d),c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;return b}
+function sfx(k,make){const c=ac(make);if(!c)return;try{const t=c.currentTime,g=c.createGain();g.connect(c.destination);
+ if(k=="fart"||k=="burp"){const o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),f=c.createBiquadFilter(),b=k=="burp";
+  o.type="sawtooth";o.frequency.setValueAtTime(b?170:95+Math.random()*30,t);o.frequency.exponentialRampToValueAtTime(b?90:40,t+.7);
+  l.frequency.value=b?9:18+Math.random()*14;lg.gain.value=b?20:30;l.connect(lg);lg.connect(o.frequency);
+  f.type="lowpass";f.frequency.value=b?900:420;o.connect(f);f.connect(g);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.75);
+  o.start(t);l.start(t);o.stop(t+.8);l.stop(t+.8)}
+ else{const s=c.createBufferSource(),f=c.createBiquadFilter(),fl=k=="flush",d=fl?1.6:.25;s.buffer=noise(c,d);
+  f.type=fl?"bandpass":"lowpass";if(fl){f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(200,t+d);f.Q.value=1.5}else f.frequency.value=700;
+  s.connect(f);f.connect(g);g.gain.setValueAtTime(fl?.5:.7,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.start(t)}}catch(e){}}
+$("snd").onclick=()=>{muted=!muted;$("snd").textContent=muted?"🔇":"🔊";if(!muted)sfx("burp",1)};
+
+/* effects */
+function banner(t,pump){const b=$("ban");b.textContent=t;b.className="banner on"+(pump?" pump":"");clearTimeout(bt);bt=setTimeout(()=>b.className="banner",4000)}
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;$("tz").appendChild(e);setTimeout(()=>e.remove(),2300)}
+function rain(e,n){for(let i=0;i<(n||10);i++){const s=document.createElement("span");s.className="fall";s.textContent=e;s.style.left=Math.random()*95+"vw";s.style.animationDelay=Math.random()*.9+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}}
+function flash(c){const f=$("fl");f.style.background=c;f.className="";void f.offsetWidth;f.className="go"}
+function sticker(k,el){const e=document.createElement("div");e.className="stk";e.textContent=pick(STK[k]);e.style.left=(6+Math.random()*55)+"%";e.style.top=(28+Math.random()*40)+"%";e.style.setProperty("--a",(Math.random()*30-15)+"deg");e.style.background=pick(COLS);(el||$("mk")).appendChild(e);setTimeout(()=>e.remove(),2700)}
+function say(line){const b=$("ab");b.textContent=line;b.className="bub";void b.offsetWidth;b.className="bub in"}
+function auntie(cls){const a=$("aun");a.classList.remove(cls);void a.offsetWidth;a.classList.add(cls)}
+function pop(svg,line){$("popc").innerHTML=`<div class="ch">${svg}</div>`;$("popb").textContent=line;$("pop").classList.add("on");clearTimeout(pt);pt=setTimeout(()=>$("pop").classList.remove("on"),3200)}
+function chappal(){const e=document.createElement("span");e.className="chap";e.textContent="🩴";e.style.top=(20+Math.random()*35)+"vh";document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}
+function splat(x,y){const e=document.createElement("div");e.className="splat";e.textContent="SPLAT";e.style.left=(x-45)+"px";e.style.top=(y-35)+"px";document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}
+function stink(n){S.smell=Math.max(0,Math.min(100,S.smell+n))}
+
+/* points */
+const lvIdx=()=>{let i=0;LV.forEach((l,k)=>{if(S.pts>=l[0])i=k});return i};
+function add(n,why){S.pts+=n;toast("+"+n+" pts · "+why);const i=lvIdx();if(i>S.lv){S.lv=i;banner("🎉 Promoted to "+LV[i][1]+"!",true);rain("💋",14)}render()}
+function push(){S.hist.push(S.p);if(S.hist.length>80)S.hist.shift()}
+
+/* market */
+function tick(){
+ let p=S.p;
+ p*=1+(Math.random()-.5)*.05+(5-p)*.004;
+ const r=Math.random();
+ if(r<.03){p*=.35+Math.random()*.25;S.crashT=Date.now();const msg=pick(CRASH);banner(msg);flash("var(--down)");rain(pick(["💔","💀","🩴"]),12);
+  chappal();sticker("crash");auntie("mad");say("WHO SAID THAT?!");sfx("flush");pop(BEAR,pick(BEARS));stink(25);
+  if(S.sh>0){S.b[1]=1;S.p=p;add(40,"Took a chappal, kept holding")}}
+ else if(r<.045){p*=1.3+Math.random()*.4;banner(pick(PUMP),1);flash("var(--up)");rain("💸",12);sticker("pump");pop(BULL,pick(BULLS));sfx("burp");stink(10)}
+ else if(r<.075)add(5+Math.floor(Math.random()*11),pick(BONUS));
+ S.p=Math.min(30,Math.max(.2,p));push();
+ S.smell=Math.max(0,S.smell-.7);
+ for(let k=0;k<3;k++){const b=pick(S.bots);
+  if(Math.random()<.5&&b.cash>S.p){b.sh++;b.cash-=S.p}else if(b.sh>0){b.sh--;b.cash+=S.p}}
+ render();
+}
+
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function draw(){
+ const cv=$("ch"),d=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+ cv.width=w*d;cv.height=h*d;const x=cv.getContext("2d");x.scale(d,d);
+ const H=S.hist,mx=Math.max(...H)*1.1,mn=Math.min(...H)*.85,n=H.length-1;
+ const col=css(H[n]>=H[0]?"--up":"--down");
+ const X=i=>i/n*w,Y=v=>h-(v-mn)/(mx-mn)*h;
+ x.font="11px system-ui";x.fillStyle=css("--mute");x.strokeStyle=css("--line");x.lineWidth=1;
+ for(let i=0;i<4;i++){const y=h*i/3;x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke();x.fillText("₹"+(mx-(mx-mn)*i/3).toFixed(1),4,Math.min(h-3,y+12))}
+ x.beginPath();H.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));
+ x.shadowColor=col;x.shadowBlur=12;x.strokeStyle=col;x.lineWidth=3;x.lineJoin="round";x.stroke();x.shadowBlur=0;
+ x.lineTo(w,h);x.lineTo(0,h);x.closePath();
+ const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,col+"55");g.addColorStop(1,col+"00");x.fillStyle=g;x.fill();
+ const t=Date.now()/300%6.28,ly=Y(H[n]);
+ x.beginPath();x.arc(w-5,ly,5+Math.sin(t)*2,0,6.28);x.fillStyle=col;x.fill();
+}
+
+function render(){
+ const ch=(S.p/S.open-1)*100,i=lvIdx(),nx=LV[i+1],nw=S.cash+S.sh*S.p;
+ $("p").textContent=fm(S.p);
+ $("c").textContent=(ch>=0?"▲ ":"▼ ")+Math.abs(ch).toFixed(2)+"%";$("c").className="chg "+(ch>=0?"up":"down");
+ $("cash").textContent=fm(S.cash);$("sh").textContent=S.sh;$("nw").textContent=fm(nw);$("pts").textContent=S.pts;
+ let sl=SMELL[0][1];SMELL.forEach(s=>{if(S.smell>=s[0])sl=s[1]});$("sml").textContent=sl;$("sm").style.width=S.smell+"%";
+ $("lvn").textContent=LV[i][1];
+ $("lvb").style.width=(nx?(S.pts-LV[i][0])/(nx[0]-LV[i][0])*100:100)+"%";
+ $("lvp").textContent=nx?S.pts+" / "+nx[0]+" pts to "+nx[1]:"Max level. Go touch grass.";
+ S.b.forEach((v,k)=>$("b"+k).className="chip"+(v?" on":""));
+ draw();
+}
+
+/* buttons */
+$("buy").onclick=()=>{
+ if(S.cash<S.p){banner("Insufficient funds. Even at ₹5 you’re broke.");say("No money? Get out.");return}
+ const dip=Date.now()-S.crashT<8000;
+ S.cash-=S.p;S.sh++;S.cost+=S.p;S.b[0]=1;
+ S.p=Math.max(.2,S.p*(.88+Math.random()*.06));push();
+ sfx("fart",1);sticker("buy");auntie("hit");say(pick(AUN));stink(12);
+ banner("💨 Someone bought. Chart falls, as is tradition.");
+ add(dip?25:5,dip?"Bought the dip":"Trade bonus");
+};
+$("sell").onclick=()=>{
+ if(S.sh<1){banner("You hold nothing. Nothing to sell.");return}
+ const avg=S.cost/S.sh,win=S.p>avg;
+ S.sh--;S.cost-=avg;S.cash+=S.p;S.p*=1.03+Math.random()*.03;push();stink(5);
+ if(win){sfx("burp",1);pop(BULL,pick(BULLS))}else{sfx("fart",1);pop(BEAR,pick(BEARS))}
+ add(win?20:3,win?"Booked a profit":"Paper hands");
+};
+$("vip").onclick=()=>{
+ const a=Math.floor(+$("bid").value);
+ if(!(a>0))return;
+ if(a>S.cash){banner("Your VIP bid is bigger than your wallet.");say("Bhikari.");return}
+ S.cash-=a;S.vip+=a;S.p*=1+Math.min(.25,a*.015);push();stink(8);
+ if(S.vip>=20)S.b[2]=1;
+ banner("👑 VIP bid of "+fm(a)+" accepted. You get the clean towel.",1);rain("👑",8);sticker("vip");sfx("burp",1);say("VIP! Sit on the good chair.");
+ add(a*10,"VIP bid");
+};
+$("rst").onclick=()=>{init();A=null;newLot();sl();render()};
+
+/* quotes */
+function q(){let i;do{i=Math.floor(Math.random()*QUOTES.length)}while(i==lq);lq=i;
+ const e=$("qt");e.textContent="“"+QUOTES[i][0]+"”";$("qa").textContent="— "+QUOTES[i][1];e.className="q";void e.offsetWidth;e.className="q in"}
+$("nq").onclick=q;
+
+/* flies */
+const flies=[];
+function flyLoop(){const want=Math.min(11,2+Math.floor(S.smell/11));
+ while(flies.length<want){const e=document.createElement("span");e.className="fly";e.textContent=pick(["💋","💕","🌹","💋"]);document.body.appendChild(e);flies.push({e,x:Math.random()*innerWidth,y:Math.random()*innerHeight*.7,vx:0,vy:0})}
+ while(flies.length>want)flies.pop().e.remove();
+ flies.forEach(f=>{f.vx=(f.vx+(Math.random()-.5)*1.4)*.93;f.vy=(f.vy+(Math.random()-.5)*1.4)*.93;f.x+=f.vx*2;f.y+=f.vy*2;
+  if(f.x<0||f.x>innerWidth-24)f.vx*=-1;if(f.y<10||f.y>innerHeight-24)f.vy*=-1;
+  f.x=Math.max(0,Math.min(innerWidth-24,f.x));f.y=Math.max(10,Math.min(innerHeight-24,f.y));
+  f.e.style.transform=`translate(${f.x}px,${f.y}px) scaleX(${f.vx<0?1:-1})`});
+ requestAnimationFrame(flyLoop)}
+
+/* roaches */
+function roach(){const e=document.createElement("div");e.className="roach";e.innerHTML=ROACH;const ltr=Math.random()<.5;
+ e.style.top=(50+Math.random()*38)+"vh";e.style.left=ltr?"-60px":"calc(100vw + 10px)";e.style.setProperty("--r",ltr?"90deg":"-90deg");
+ document.body.appendChild(e);requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.left=ltr?"calc(100vw + 10px)":"-60px"}));
+ let dead=0;e.onclick=()=>{if(dead)return;dead=1;const r=e.getBoundingClientRect();e.remove();splat(r.left+r.width/2,r.top+r.height/2);sfx("splat",1);S.b[3]=1;add(15,"Squashed a roach 🤢")};
+ setTimeout(()=>{if(!dead)e.remove()},8600);
+ setTimeout(roach,7000+Math.random()*9000)}
+
+/* boot */
+const slm=$("slime");for(let i=0;i<14;i++){const d=document.createElement("i");d.style.left=(Math.random()*97)+"%";d.style.animationDelay=(Math.random()*4)+"s";d.style.animationDuration=(3+Math.random()*3)+"s";slm.appendChild(d)}
+$("asvg").innerHTML=AUNTIE;$("rsvg").innerHTML=ROACH;
+say(pick(AUN));setInterval(()=>say(pick(AUN)),7000);
+q();setInterval(q,9000);
+const tp=HEAD.join("   💋   ")+"   💋   ";$("tt").textContent=tp+tp;
+setInterval(tick,1200);
+setInterval(()=>{$("clock").textContent=new Date().toLocaleTimeString()},1000);
+setInterval(draw,150);
+addEventListener("resize",draw);
+/* auction */
+const PKG=[["Late Night ‘Tuition’ Session","Doors close at 11. Bring your own towel. Chappal included."],["VIP Head Massage","Coconut oil, gossip about your mom and one free slap."],["Candlelight Dinner (Mess Thali)","She eats, you pay. Romance not guaranteed."],["Full Night Package","Includes snoring, Star Plus serials at full volume and a lecture about your marks."],["Express 5-Minute Deal","Timer starts when you enter the room. No refunds, no extensions."],["Terrace Getaway","Drying clothes, angry pigeons and auntie in her nightie. Very romantic."],["Platinum Membership","Skip the queue ahead of Ishwar. Priority chappal service."],["Used Dupatta (Unwashed)","Smells like hing and regret. Collector’s item."]];
+const BIDC=["sold my cycle for this","used Devansh’s mess refund","bhai ek baar aur","borrowed from Raghav, don’t tell him","skipped bathing to save money","I’m not simping, I’m investing","maa ka paisa, maa ke liye","this is my whole stipend","aukaat itni hi hai","auntie looked at me once","sold my notes for this","pehle main, line mein lago"];
+const ME={n:"You",me:1};let A=null,slP=0;
+function feed(t){const f=$("feed"),d=document.createElement("div");d.textContent=t;f.prepend(d);while(f.children.length>5)f.lastChild.remove()}
+function aRender(){if(!A)return;$("hb").textContent="₹"+A.hb;$("hl").textContent=A.lead?A.lead.n:"Nobody yet";const s=Math.max(0,Math.ceil((A.end-Date.now())/1000));$("tmr").textContent="0:"+String(s).padStart(2,"0");$("tmr").className="tmr"+(s<=5&&!A.done?" hot":"")}
+function newLot(){A={lot:A?A.lot+1:1,pk:pick(PKG),hb:5,lead:null,end:Date.now()+20000,done:0};$("lot").textContent=A.lot;$("pkg").textContent=A.pk[0];$("pkgd").textContent=A.pk[1];$("feed").innerHTML="";feed("🔨 Lot #"+A.lot+" opens at ₹5. Auntie is waiting.");aRender()}
+function placeBid(w,amt,line){A.hb+=amt;A.lead=w;if(A.end-Date.now()<5000)A.end=Date.now()+5000;feed((w.me?"🫵 You":w.n)+" bid ₹"+A.hb+(line?" · “"+line+"”":""));aRender();const h=$("hb");h.classList.remove("bump");void h.offsetWidth;h.classList.add("bump")}
+function aTick(){if(!A||A.done)return;if(A.end-Date.now()<=0){A.done=1;closeLot();return}
+ if(Math.random()<.2){const b=pick(S.bots),amt=5*(1+Math.floor(Math.random()*3));if(A.lead!==b&&b.cash>A.hb+amt)placeBid(b,amt,Math.random()<.6?pick(BIDC):"")}
+ aRender()}
+function stamp(n){const e=document.createElement("div");e.className="stamp";e.textContent="SOLD!";const s=document.createElement("small");s.textContent="to "+n;e.appendChild(s);$("auc").appendChild(e);setTimeout(()=>e.remove(),3300)}
+function closeLot(){const w=A.lead;aRender();
+ if(!w){feed("😤 Nobody bid. Auntie is offended.");say("No one bid? Haww!");auntie("mad")}
+ else{if(w.me){S.cash-=A.hb;S.spent+=A.hb}else{w.cash-=A.hb;w.spent+=A.hb}
+  feed("🔨 SOLD to "+(w.me?"YOU":w.n)+" for ₹"+A.hb);stamp(w.me?"YOU 🫵":w.n);rain(w.me?"👑":"💸",14);sticker("auc",$("auc"));sfx(w.me?"burp":"flush");
+  say(pick(["Paisa pehle, baaki baad mein.","Wipe your feet first.","No refunds, beta.","Next time bring exact change."]));
+  S.p=Math.min(30,S.p*1.08);push();sl();if(w.me)add(50,"Won the auction. Down bad.");else render()}
+ setTimeout(newLot,3500)}
+document.querySelectorAll(".bidb").forEach(b=>b.onclick=()=>{if(!A||A.done)return;const a=+b.dataset.a;
+ if(A.lead===ME){toast("You’re already winning, calm down simp");return}
+ if(S.cash<A.hb+a){banner("You can’t afford auntie. Even at this rate.");say("Bhikari. Next!");return}
+ placeBid(ME,a,"");sticker("auc",$("auc"));sfx("fart",1);add(3,"Placed a bid")});
+function sl(){const rows=S.bots.map(b=>({n:b.n,t:b.t,s:b.spent}));rows.push({n:"You",t:"currently being judged",s:S.spent,me:1});
+ rows.sort((a,b)=>b.s-a.s);const top=Math.max(1,rows[0].s),L=rows.length-1,TG=["SIMP KING","DOWN BAD","CERTIFIED SIMP"];
+ $("sl").innerHTML=rows.map((r,k)=>`<div class="sc${r.me?" me":""}"><div class="rk">${k==0?"👑":k==L?"🪳":"#"+(k+1)}</div><div class="vb"><i style="height:${Math.max(6,r.s/top*100)}%"></i></div><b>${r.n}</b><div class="tick">₹${r.s} spent on auntie</div><small>${r.t}</small>${k<3?`<span class="tag">${TG[k]}</span>`:""}</div>`).join("")}
+$("sl").addEventListener("pointerdown",()=>slP=Date.now()+6000);
+setInterval(()=>{if(Date.now()<slP)return;sl();const e=$("sl"),c=e.firstElementChild;if(!c)return;const st=c.offsetWidth+10;e.scrollLeft=e.scrollLeft+e.clientWidth>=e.scrollWidth-4?0:e.scrollLeft+st},2600);
+
+render();flyLoop();setTimeout(roach,3000);newLot();sl();setInterval(aTick,500);
+</script>
+</body>
+</html>
